@@ -1,0 +1,209 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Google</title>
+  <link rel="icon" href="https://www.google.com/favicon.ico">
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: radial-gradient(circle at center, #101010, #000);
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    /* ---------- Page Base ---------- */
+    .page {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition:
+        opacity 0.35s ease,
+        transform 0.35s ease;
+    }
+
+    .page.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* ---------- Common Layout ---------- */
+    #home,
+    #about,
+    #games,
+    #notfound {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* ---------- Headings ---------- */
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    /* ---------- Buttons ---------- */
+    button {
+      background: linear-gradient(135deg, #222, #444);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 0 10px rgba(255,255,255,0.1);
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #444, #666);
+      transform: scale(1.05);
+    }
+
+    /* ---------- Chat ---------- */
+    #chat widgetbot,
+    #chat iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ---------- Back Link ---------- */
+    a.back {
+      margin-top: 30px;
+      color: #ccc;
+      text-decoration: none;
+      border: 1px solid #333;
+      padding: 10px 20px;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+
+    a.back:hover {
+      background: #222;
+    }
+
+    /* ---------- 404 Styling ---------- */
+    #notfound h1 {
+      font-size: 3rem;
+    }
+
+    #notfound p {
+      opacity: 0.7;
+      max-width: 500px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HOME -->
+  <div id="home" class="page active">
+    <h1>&copy; Basement4</h1>
+    <button onclick="navigate('chat')">Discord</button>
+    <button onclick="location.href='mailto:abrapipp@student.jcpsmail.org'">Request Private Chat</button>
+    <button onclick="navigate('games')">Games</button>
+    <button onclick="navigate('about')">About</button>
+  </div>
+
+  <!-- CHAT -->
+  <div id="chat" class="page">
+    <widgetbot
+      server="1425224674811580567"
+      channel="1425225419870834709">
+    </widgetbot>
+    <script src="https://cdn.jsdelivr.net/npm/@widgetbot/html-embed"></script>
+    <a href="#" class="back" onclick="navigate('home')">← Back</a>
+  </div>
+
+  <!-- GAMES -->
+  <div id="games" class="page">
+    <h1>Games</h1>
+    <p>Click a link, if it opens Google Drive, then click File → Download, and then run the downloaded.</p>
+
+    <button onclick="window.open('https://drive.google.com/file/d/1VVbdd3t7VvNiEyerIkqRzAnN6URdaRbM/view?usp=sharing', '_blank')">Eaglercraft 1.8.8</button>
+    <button onclick="window.open('https://drive.google.com/file/d/1TjYpQ-6S1PhEI2yVyj98fsqE6vZVhf5Y/view?usp=sharing', '_blank')">Eaglercraft 1.8.8 (with mods)</button>
+     <button onclick="window.open('https://drive.google.com/file/d/1jsupqlPGvKtizz8L1pyNyialBNzQZoGn/view?usp=sharing', '_blank')">Eaglercraft 1.12.2</button>
+    <button onclick="window.open('https://geometrygame.org','_blank')">Geometry Dash</button>
+    <button onclick="window.open('https://example.com','_blank')">Unfinished</button>
+    <button onclick="window.open('https://example.com','_blank')">Unfinished</button>
+
+    <a href="#" class="back" onclick="navigate('home')">← Back</a>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="page">
+    <h1>About Basement</h1>
+    <p>
+      THIS IS THE BEST UNBOOKED DISCORD (WEBCORD) THERE IS OUT THERE!
+      NOW WITH GAMES AND MORE TO COME SUCH AS VC.
+    </p>
+    <p>
+      Use the discord button for a discord in browser. Games contains
+      files you can download/open.
+    </p>
+    <p>&copy; imbored community 2026</p>
+    <a href="#" class="back" onclick="navigate('home')">← Back</a>
+  </div>
+
+  <!-- 404 PAGE -->
+  <div id="notfound" class="page">
+    <h1>404</h1>
+    <p>
+      This page doesn’t exist. The link might be broken
+      or typed wrong.
+    </p>
+    <button onclick="navigate('home')">Go Home</button>
+  </div>
+
+  <!-- ---------- SCRIPT ---------- -->
+  <script>
+    const pages = document.querySelectorAll('.page');
+
+    function navigate(id) {
+      location.hash = id;
+    }
+
+    function showPage(id) {
+      let found = false;
+
+      pages.forEach(page => {
+        if (page.id === id) {
+          page.classList.add('active');
+          found = true;
+        } else {
+          page.classList.remove('active');
+        }
+      });
+
+      if (!found) {
+        document.getElementById('notfound').classList.add('active');
+      }
+    }
+
+    function handleHash() {
+      const hash = location.hash.replace('#', '');
+      if (!hash) {
+        showPage('home');
+      } else {
+        showPage(hash);
+      }
+    }
+
+    window.addEventListener('load', handleHash);
+    window.addEventListener('hashchange', handleHash);
+  </script>
+
+</body>
+</html>
